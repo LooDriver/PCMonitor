@@ -1,0 +1,18 @@
+{
+  "compileOnSave": true,
+  "compilerOptions": {
+    "noImplicitAny": false,
+    "noEmitOnError": true,
+    "removeComments": true,
+    "sourceMap": false,
+    "target": "es6",
+    "rootDir": "Scripts",
+    "outDir": "wwwroot/js"
+  },
+  "exclude": [
+    "node_modules"
+  ],
+  "include": [
+    "Scripts/**/*.ts"
+  ]
+}

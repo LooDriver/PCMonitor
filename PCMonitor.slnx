@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PCMonitor.Api/PCMonitor.Api.csproj" Id="1cbff7cb-8886-4ebb-9da4-2cb66eede6cf" />
+  <Project Path="PCMonitor.Core/PCMonitor.Core.csproj" />
+</Solution>
