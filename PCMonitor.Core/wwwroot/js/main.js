@@ -4,14 +4,18 @@ const connection = new signalR.HubConnectionBuilder()
     .build();
 document.addEventListener('DOMContentLoaded', () => {
     connection.on("ReceiveMemory", (mem) => {
-        const memInfo = mem.split('|');
-        const available = document.getElementById('pAvailableMem');
-        const total = document.getElementById('pTotalMem');
-        const loadPercent = document.getElementById('pUsedPercent');
-        if (available && total && loadPercent) {
-            available.textContent = memInfo[0];
-            total.textContent = memInfo[1];
-            loadPercent.textContent = memInfo[2];
+        const data = JSON.parse(mem);
+        const availableMemory = document.getElementById("pAvailable");
+        const totalMemory = document.getElementById("pTotal");
+        const usedMemory = document.getElementById("pUsed");
+        if (availableMemory) {
+            availableMemory.textContent = data.AvailableMemory;
+        }
+        if (totalMemory) {
+            totalMemory.textContent = data.TotalMemory;
+        }
+        if (usedMemory) {
+            usedMemory.textContent = data.MemoryLoad;
         }
     });
     connection.start()

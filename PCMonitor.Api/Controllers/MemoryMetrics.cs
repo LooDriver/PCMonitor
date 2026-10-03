@@ -1,11 +1,15 @@
-﻿using System.Runtime.InteropServices;
+﻿using PCMonitor.Api.Models;
+using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace PCMonitor.Api.Controllers
 {
     public class MemoryMetrics
     {
         const double BytesInGiB = 1024 * 1024 * 1024;
+        private readonly MemoryRawData _memoryRawData = new MemoryRawData();
 
         [return: MarshalAs(UnmanagedType.Bool)]
         [DllImport("kernel32.dll", CharSet = CharSet.Auto, EntryPoint = "GlobalMemoryStatusEx", SetLastError = true)]
@@ -15,9 +19,10 @@ namespace PCMonitor.Api.Controllers
         {
             MEMORYSTATUSEX mEMORYSTATUSEX = new MEMORYSTATUSEX();
             _GlobalMemoryStatusEx(ref mEMORYSTATUSEX);
-            StringBuilder memoryInfo = new StringBuilder();
-            memoryInfo.AppendLine($"{Math.Round(mEMORYSTATUSEX.ullAvailPhys / BytesInGiB, 2)}GB | {Math.Round(mEMORYSTATUSEX.ullTotalPhys / BytesInGiB, 2)}GB | {mEMORYSTATUSEX.dwMemoryLoad}%");
-            return memoryInfo.ToString();
+            _memoryRawData.AvailableMemory = Math.Round(mEMORYSTATUSEX.ullAvailPhys / BytesInGiB, 2);
+            _memoryRawData.TotalMemory = Math.Round(mEMORYSTATUSEX.ullTotalPhys / BytesInGiB, 2);
+            _memoryRawData.MemoryLoad = mEMORYSTATUSEX.dwMemoryLoad;
+            return JsonSerializer.Serialize(_memoryRawData);
         }
     }
 
