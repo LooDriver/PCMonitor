@@ -1,11 +1,9 @@
-﻿namespace PCMonitor.Api.Models
+﻿namespace PCMonitor.Api.DTO_Models
 {
-    public class MemoryRawData
+    public class MemoryDTO
     {
         public double TotalMemory { get; set; }
         public double AvailableMemory { get; set; }
         public uint MemoryLoad { get; set; }
-
-
     }
 }

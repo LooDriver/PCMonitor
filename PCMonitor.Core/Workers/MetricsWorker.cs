@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.SignalR;
-using PCMonitor.Api.Controllers;
+using PCMonitor.Api.Metrics;
 using PCMonitor.Core.Hubs;
 
 namespace PCMonitor.Core.Workers
@@ -8,11 +8,15 @@ namespace PCMonitor.Core.Workers
     {
         private readonly IHubContext<MetricsHub> _hubContext;
         private readonly MemoryMetrics _memInfo;
+        private readonly CpuMetrics _cpuInfo;
+        private readonly GpuMetrics _gpuInfo;
 
-        public MetricsWorker(IHubContext<MetricsHub> hubContext, MemoryMetrics memoryMetrics)
+        public MetricsWorker(IHubContext<MetricsHub> hubContext, MemoryMetrics memoryMetrics, CpuMetrics cpuMetrics, GpuMetrics gpuMetrics)
         {
             _hubContext = hubContext;
             _memInfo = memoryMetrics;
+            _cpuInfo = cpuMetrics;
+            _gpuInfo = gpuMetrics;
         }
 
 
@@ -24,9 +28,13 @@ namespace PCMonitor.Core.Workers
                 
                 var memory = _memInfo.GetMemoryInformation();
 
-                await _hubContext.Clients.All.SendAsync("ReceiveMemory", memory, stoppingToken);
+                var cpu = _cpuInfo.GetAverageCpuLoad();
 
-                await Task.Delay(1000);
+                var gpu = _gpuInfo.GetGpuMetrics();
+
+                await _hubContext.Clients.All.SendAsync("ReceiveMetrics", memory, cpu, gpu, stoppingToken);
+
+                await Task.Delay(1000, stoppingToken);
             }
         }
     }

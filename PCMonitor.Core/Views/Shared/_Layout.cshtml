@@ -1,26 +1,218 @@
 ﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 
-
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>@ViewBag.Title</title>
 
+    <link href="~/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 </head>
+
 <body>
 
+    <div class="container mt-4">
+
+        <h1 class="mb-4">PC Monitor</h1>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+
+                <div class="card h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">Memory</h5>
+
+                        <h2 id="pUsed">0%</h2>
+
+                        <p>
+                            Available:
+                            <span id="pAvailable">0</span> GB
+                        </p>
+
+                        <p>
+                            Total:
+                            <span id="pTotal">0</span> GB
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="card h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">CPU</h5>
+
+                        <h2 id="pCpu">0%</h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-12">
+
+                <div class="card">
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+
+                            <div>
+                                <h5 class="card-title mb-1">GPU</h5>
+
+                                <small class="text-muted" id="gpuName">
+                                    NVIDIA GeForce RTX 5080
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <div class="border rounded p-3">
+
+                                    <small class="text-muted">
+                                        GPU Load
+                                    </small>
+
+                                    <h4 class="mb-0">
+                                        <span id="gpuLoad">0</span>%
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <div class="border rounded p-3">
+
+                                    <small class="text-muted">
+                                        Temperature
+                                    </small>
+
+                                    <h4 class="mb-0">
+                                        <span id="gpuTemperature">0</span> °C
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mt-4">
+
+                            <div class="d-flex justify-content-between mb-2">
+
+                                <span>VRAM</span>
+
+                                <span>
+                                    <span id="vramUsed">0</span> /
+                                    <span id="vramTotal">0</span> MB
+                                </span>
+
+                            </div>
+
+
+                            <div class="progress">
+
+                                <div
+                                    id="vramProgress"
+                                    class="progress-bar"
+                                    role="progressbar"
+                                    style="width: 0%">
+                                </div>
+
+                            </div>
+
+
+                            <div class="row mt-3">
+
+                                <div class="col-md-4">
+
+                                    <small class="text-muted">
+                                        Free
+                                    </small>
+
+                                    <div>
+                                        <strong>
+                                            <span id="vramFree">0</span> MB
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-md-4">
+
+                                    <small class="text-muted">
+                                        Load
+                                    </small>
+
+                                    <div>
+                                        <strong>
+                                            <span id="vramLoad">0</span>%
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-md-4">
+
+                                    <small class="text-muted">
+                                        Temperature
+                                    </small>
+
+                                    <div>
+                                        <strong>
+                                            <span id="vramTemperature">0</span> °C
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
 
 
     @RenderBody()
 
+
     <script src="~/lib/microsoft/signalr/dist/browser/signalr.js"></script>
-    <script src="~/js/main.js" asp-append-version="true"></script>
 
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-
+    <script src="~/js/dist/main_bundle.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

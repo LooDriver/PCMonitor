@@ -18,8 +18,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Scripts\Utils\" />
     <Folder Include="wwwroot\css\" />
-    <Folder Include="Scripts\" />
     <Folder Include="wwwroot\js\" />
   </ItemGroup>
 

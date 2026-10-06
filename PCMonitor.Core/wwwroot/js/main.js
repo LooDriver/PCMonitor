@@ -1,22 +1,14 @@
-"use strict";
+import { setMemoryElements } from './Module/MemoryMetrics';
+import { setCpuElements } from './Module/CpuMetrics';
+import { setGpuElements } from './Module/GpuMetrics';
 const connection = new signalR.HubConnectionBuilder()
     .withUrl("/metrics")
     .build();
 document.addEventListener('DOMContentLoaded', () => {
-    connection.on("ReceiveMemory", (mem) => {
-        const data = JSON.parse(mem);
-        const availableMemory = document.getElementById("pAvailable");
-        const totalMemory = document.getElementById("pTotal");
-        const usedMemory = document.getElementById("pUsed");
-        if (availableMemory) {
-            availableMemory.textContent = data.AvailableMemory;
-        }
-        if (totalMemory) {
-            totalMemory.textContent = data.TotalMemory;
-        }
-        if (usedMemory) {
-            usedMemory.textContent = data.MemoryLoad;
-        }
+    connection.on("ReceiveMetrics", (memory, cpu, gpu) => {
+        setMemoryElements(memory);
+        setCpuElements(cpu);
+        setGpuElements(gpu);
     });
     connection.start()
         .catch(err => console.error(err));

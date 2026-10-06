@@ -1,28 +1,28 @@
-﻿using PCMonitor.Api.Models;
+﻿using PCMonitor.Api.DTO_Models;
 using System.Runtime.InteropServices;
-using System.Text;
-using System.Text.Json;
-using System.Text.Json.Nodes;
 
-namespace PCMonitor.Api.Controllers
+namespace PCMonitor.Api.Metrics
 {
     public class MemoryMetrics
     {
         const double BytesInGiB = 1024 * 1024 * 1024;
-        private readonly MemoryRawData _memoryRawData = new MemoryRawData();
 
         [return: MarshalAs(UnmanagedType.Bool)]
         [DllImport("kernel32.dll", CharSet = CharSet.Auto, EntryPoint = "GlobalMemoryStatusEx", SetLastError = true)]
-        static extern bool _GlobalMemoryStatusEx(ref MEMORYSTATUSEX lpBuffer);
+        private static extern bool _GlobalMemoryStatusEx(ref MEMORYSTATUSEX lpBuffer);
 
-        public string GetMemoryInformation()
+        public MemoryDTO GetMemoryInformation()
         {
             MEMORYSTATUSEX mEMORYSTATUSEX = new MEMORYSTATUSEX();
             _GlobalMemoryStatusEx(ref mEMORYSTATUSEX);
-            _memoryRawData.AvailableMemory = Math.Round(mEMORYSTATUSEX.ullAvailPhys / BytesInGiB, 2);
-            _memoryRawData.TotalMemory = Math.Round(mEMORYSTATUSEX.ullTotalPhys / BytesInGiB, 2);
-            _memoryRawData.MemoryLoad = mEMORYSTATUSEX.dwMemoryLoad;
-            return JsonSerializer.Serialize(_memoryRawData);
+
+            return new MemoryDTO
+            {
+                AvailableMemory = Math.Round(mEMORYSTATUSEX.ullAvailPhys / BytesInGiB, 2),
+                MemoryLoad = mEMORYSTATUSEX.dwMemoryLoad,
+                TotalMemory = Math.Round(mEMORYSTATUSEX.ullTotalPhys / BytesInGiB, 2)
+
+            };
         }
     }
 

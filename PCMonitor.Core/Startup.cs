@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Cors.Infrastructure;
-using PCMonitor.Api.Controllers;
+using PCMonitor.Api.Metrics;
 using PCMonitor.Core.Hubs;
 using PCMonitor.Core.Workers;
 using System.Text.Json.Serialization;
@@ -31,6 +31,8 @@ namespace PCMonitor.Core
         {
             services.AddSignalR();
             services.AddSingleton<MemoryMetrics>();
+            services.AddSingleton<CpuMetrics>();
+            services.AddSingleton<GpuMetrics>();
             services.AddHostedService<MetricsWorker>();
         }
 
