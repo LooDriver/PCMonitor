@@ -1,4 +1,4 @@
-import { setTextContent } from '../Utils/additionalUtils';
+import { setTextContent, setProgressBar } from '../Utils/additionalUtils';
 
 export interface MemoryDTO {
     totalMemory: number,
@@ -6,8 +6,8 @@ export interface MemoryDTO {
     memoryLoad: number
 }
 
-export function setMemoryElements(memory: MemoryDTO) {
-    setTextContent(document.getElementById("pAvailable") as HTMLElement, memory.availableMemory);
-    setTextContent(document.getElementById("pTotal") as HTMLElement, memory.totalMemory);
-    setTextContent(document.getElementById("pUsed") as HTMLElement, `${memory.memoryLoad}%`);
+export function setupMemoryElements(memory: MemoryDTO) {
+    setTextContent(document.getElementById("memoryUsed") as HTMLElement, Math.round((memory.totalMemory - memory.availableMemory) * 10) / 10);
+    setTextContent(document.getElementById("memoryTotal") as HTMLElement, memory.totalMemory);
+    setProgressBar(document.getElementById("memoryLoad") as HTMLElement, memory.memoryLoad);
 }

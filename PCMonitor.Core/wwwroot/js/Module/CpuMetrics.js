@@ -1,4 +1,4 @@
 import { setTextContent } from '../Utils/additionalUtils';
-export function setCpuElements(cpu) {
+export function setupCpuElements(cpu) {
     setTextContent(document.getElementById("pCpu"), `${cpu.cpuLoad}%`);
 }

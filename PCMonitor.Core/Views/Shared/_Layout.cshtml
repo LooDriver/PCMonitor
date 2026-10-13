@@ -9,198 +9,273 @@
     <title>@ViewBag.Title</title>
 
     <link href="~/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/style.css" rel="stylesheet" />
 </head>
 
 <body>
 
-    <div class="container mt-4">
+  
+    <div class="container dashboard py-4 py-lg-5">
 
-        <h1 class="mb-4">PC Monitor</h1>
-
-        <div class="row g-3">
-
-            <div class="col-md-6">
-
-                <div class="card h-100">
-
-                    <div class="card-body">
-
-                        <h5 class="card-title">Memory</h5>
-
-                        <h2 id="pUsed">0%</h2>
-
-                        <p>
-                            Available:
-                            <span id="pAvailable">0</span> GB
-                        </p>
-
-                        <p>
-                            Total:
-                            <span id="pTotal">0</span> GB
-                        </p>
-
-                    </div>
-
-                </div>
-
+        <header class="dashboard-header">
+            <div>
+                <div class="eyebrow">HARDWARE MONITORING</div>
+                <h1>PC Monitor<span class="title-dot">.</span></h1>
+                <p class="subtitle">Состояние оборудования твоего ПК</p>
             </div>
 
-            <div class="col-md-6">
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                <span>Мониторинг активен</span>
+            </div>
+        </header>
 
-                <div class="card h-100">
+        <div class="section-label">СИСТЕМА</div>
 
-                    <div class="card-body">
+        <div class="row g-3 mb-4">
 
-                        <h5 class="card-title">CPU</h5>
-
-                        <h2 id="pCpu">0%</h2>
-
+            <div class="col-12 col-md-6">
+                <section class="monitor-card h-100">
+                    <div class="card-topline">
+                        <div class="metric-icon ram-icon">
+                            <span>RAM</span>
+                        </div>
+                        <span class="metric-category">MEMORY</span>
                     </div>
 
-                </div>
+                    <div class="metric-heading">Оперативная память</div>
 
+                    <div class="metric-reading">
+                        <span id="memoryUsed">0</span>
+                        <span class="metric-unit">GB</span>
+                    </div>
+
+                    <div class="metric-secondary">
+                        из <span id="memoryTotal">0</span> GB
+                    </div>
+
+                    <div class="progress metric-progress mt-4">
+                        <div id="memoryLoad"
+                             class="progress-bar ram-bar"
+                             role="progressbar"
+                             style="width: 0%">
+                        </div>
+                    </div>
+
+                    <div class="progress-caption">
+                        <span>Использовано</span>
+                        <span>RAM</span>
+                    </div>
+                </section>
             </div>
 
-            <div class="col-12">
-
-                <div class="card">
-
-                    <div class="card-body">
-
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-
-                            <div>
-                                <h5 class="card-title mb-1">GPU</h5>
-
-                                <small class="text-muted" id="gpuName">
-                                    NVIDIA GeForce RTX 5080
-                                </small>
-                            </div>
-
+            <div class="col-12 col-md-6">
+                <section class="monitor-card h-100">
+                    <div class="card-topline">
+                        <div class="metric-icon cpu-icon">
+                            <span>CPU</span>
                         </div>
-
-                        <div class="row g-3">
-
-                            <div class="col-md-6">
-
-                                <div class="border rounded p-3">
-
-                                    <small class="text-muted">
-                                        GPU Load
-                                    </small>
-
-                                    <h4 class="mb-0">
-                                        <span id="gpuLoad">0</span>%
-                                    </h4>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="col-md-6">
-
-                                <div class="border rounded p-3">
-
-                                    <small class="text-muted">
-                                        Temperature
-                                    </small>
-
-                                    <h4 class="mb-0">
-                                        <span id="gpuTemperature">0</span> °C
-                                    </h4>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="mt-4">
-
-                            <div class="d-flex justify-content-between mb-2">
-
-                                <span>VRAM</span>
-
-                                <span>
-                                    <span id="vramUsed">0</span> /
-                                    <span id="vramTotal">0</span> MB
-                                </span>
-
-                            </div>
-
-
-                            <div class="progress">
-
-                                <div
-                                    id="vramProgress"
-                                    class="progress-bar"
-                                    role="progressbar"
-                                    style="width: 0%">
-                                </div>
-
-                            </div>
-
-
-                            <div class="row mt-3">
-
-                                <div class="col-md-4">
-
-                                    <small class="text-muted">
-                                        Free
-                                    </small>
-
-                                    <div>
-                                        <strong>
-                                            <span id="vramFree">0</span> MB
-                                        </strong>
-                                    </div>
-
-                                </div>
-
-
-                                <div class="col-md-4">
-
-                                    <small class="text-muted">
-                                        Load
-                                    </small>
-
-                                    <div>
-                                        <strong>
-                                            <span id="vramLoad">0</span>%
-                                        </strong>
-                                    </div>
-
-                                </div>
-
-
-                                <div class="col-md-4">
-
-                                    <small class="text-muted">
-                                        Temperature
-                                    </small>
-
-                                    <div>
-                                        <strong>
-                                            <span id="vramTemperature">0</span> °C
-                                        </strong>
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
+                        <span class="metric-category">PROCESSOR</span>
                     </div>
 
-                </div>
+                    <div class="metric-heading">Процессор</div>
 
+                    <div class="metric-reading">
+                        <span id="pCpu">0%</span>
+                    </div>
+
+                    <div class="metric-secondary">
+                        Текущая загрузка процессора
+                    </div>
+
+                    <div class="metric-note">
+                        <span class="status-dot status-dot-blue"></span>
+                        Показатели обновляются автоматически
+                    </div>
+                </section>
             </div>
 
         </div>
 
+        <div class="section-label">ГРАФИКА</div>
+
+        <section class="monitor-card mb-4">
+
+            <div class="hardware-header">
+                <div class="hardware-title">
+                    <div class="metric-icon gpu-icon">
+                        <span>GPU</span>
+                    </div>
+
+                    <div>
+                        <h2>Видеокарта</h2>
+                        <p id="gpuName">Определение устройства...</p>
+                    </div>
+                </div>
+
+                <span class="hardware-badge">GRAPHICS</span>
+            </div>
+
+            <div class="row g-3 mt-1">
+
+                <div class="col-12 col-md-6">
+                    <div class="metric-panel">
+                        <div class="panel-label">Загрузка GPU</div>
+
+                        <div class="panel-reading">
+                            <span id="gpuLoad">0</span><small>%</small>
+                        </div>
+
+                        <div class="panel-description">
+                            Использование графического процессора
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="metric-panel">
+                        <div class="panel-label">Температура GPU</div>
+
+                        <div class="panel-reading">
+                            <span id="gpuTemperature">0</span><small>°C</small>
+                        </div>
+
+                        <div class="panel-description">
+                            Температура графического процессора
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="vram-section">
+
+                <div class="vram-header">
+                    <div>
+                        <h3>Видеопамять</h3>
+                        <p>Использование VRAM</p>
+                    </div>
+
+                    <div class="vram-capacity">
+                        <span id="vramUsed">0</span>
+                        <span class="capacity-divider">/</span>
+                        <span id="vramTotal">0</span>
+                        <small>GB</small>
+                    </div>
+                </div>
+
+                <div class="progress metric-progress vram-progress">
+                    <div id="vramProgress"
+                         class="progress-bar"
+                         role="progressbar"
+                         style="width: 0%">
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-2">
+
+                    <div class="col-12 col-sm-4">
+                        <div class="detail-panel">
+                            <span class="detail-indicator indicator-blue"></span>
+                            <div>
+                                <div class="detail-label">Свободно</div>
+                                <div class="detail-reading">
+                                    <span id="vramFree">0</span>
+                                    <small>MB</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-4">
+                        <div class="detail-panel">
+                            <span class="detail-indicator indicator-purple"></span>
+                            <div>
+                                <div class="detail-label">Загрузка памяти</div>
+                                <div class="detail-reading">
+                                    <span id="vramLoad">0</span>
+                                    <small>%</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-4">
+                        <div class="detail-panel">
+                            <span class="detail-indicator indicator-orange"></span>
+                            <div>
+                                <div class="detail-label">Температура памяти</div>
+                                <div class="detail-reading">
+                                    <span id="vramTemperature">0</span>
+                                    <small>°C</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <div class="section-label">ХРАНЕНИЕ ДАННЫХ</div>
+
+        <section class="monitor-card mb-4">
+
+            <div class="hardware-header">
+                <div class="hardware-title">
+                    <div class="metric-icon storage-icon">
+                        <span>SSD</span>
+                    </div>
+
+                    <div>
+                        <h2>Накопители</h2>
+                        <p>Объём и состояние логических томов</p>
+                    </div>
+                </div>
+
+                <button id="refreshStorage"
+                        type="button"
+                        class="refresh-button">
+                    <span class="refresh-symbol">↻</span>
+                    <span>Обновить</span>
+                </button>
+            </div>
+            <template id="storageCardTemplate">
+                <div class="col-12 col-lg-6">
+                    <article class="storage-card">
+                        <h3 class="storage-model"></h3>
+                        <p class="storage-volume"></p>
+
+                        <div class="storage-stats">
+                            <div class="storage-stat">
+                                <span>Исходный обьем диска</span>
+                                <strong class="storage-total-size"></strong>
+                            </div>
+                            <div class="storage-stat">
+                                <span>Занято</span>
+                                <strong class="storage-used"></strong>
+                            </div>
+
+                            <div class="storage-stat">
+                                <span>Свободно</span>
+                                <strong class="storage-free"></strong>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </template>
+            <div id="storageList" class="row g-3 mt-2"></div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <span>PC MONITOR</span>
+            <span class="footer-separator">/</span>
+            Hardware overview
+        </footer>
+
     </div>
+
 
 
     @RenderBody()

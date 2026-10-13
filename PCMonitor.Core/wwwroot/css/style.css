@@ -1,0 +1,682 @@
+﻿
+:root {
+    color-scheme: dark;
+    --pm-bg: #0c0e12;
+    --pm-card: #15181e;
+    --pm-panel: #1b1f27;
+    --pm-border: #292e39;
+    --pm-text: #eef2f8;
+    --pm-muted: #8993a4;
+    --pm-blue: #68a5ff;
+    --pm-purple: #aa91ff;
+    --pm-green: #51d6a0;
+    --pm-orange: #ffbd70;
+}
+
+body {
+    background: var(--pm-bg);
+    color: var(--pm-text);
+    font-family: "Segoe UI", Inter, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.dashboard {
+    max-width: 1180px;
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 38px;
+}
+
+.eyebrow,
+.section-label,
+.metric-category {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.eyebrow {
+    margin-bottom: 9px;
+    color: var(--pm-blue);
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.65rem);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+}
+
+.title-dot {
+    color: var(--pm-blue);
+}
+
+.subtitle {
+    margin: 9px 0 0;
+    color: var(--pm-muted);
+    font-size: 0.9rem;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 13px;
+    border: 1px solid var(--pm-border);
+    border-radius: 999px;
+    background: var(--pm-card);
+    color: #c8d1df;
+    font-size: 0.77rem;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: var(--pm-green);
+    box-shadow: 0 0 10px #51d6a055;
+}
+
+.status-dot-blue {
+    background: var(--pm-blue);
+    box-shadow: none;
+}
+
+.section-label {
+    margin: 0 0 13px 2px;
+    color: #778294;
+}
+
+.monitor-card {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid var(--pm-border);
+    border-radius: 15px;
+    background: var(--pm-card);
+    box-shadow: 0 10px 35px #0000000a;
+    transition: border-color 180ms ease;
+}
+
+    .monitor-card:hover {
+        border-color: #3a4352;
+    }
+
+.card-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.metric-icon {
+    display: grid;
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+    place-items: center;
+    border: 1px solid var(--pm-border);
+    border-radius: 12px;
+    background: var(--pm-panel);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.ram-icon {
+    color: var(--pm-blue);
+}
+
+.cpu-icon {
+    color: var(--pm-orange);
+}
+
+.gpu-icon {
+    color: var(--pm-purple);
+}
+
+.storage-icon {
+    color: var(--pm-green);
+}
+
+.metric-category {
+    color: #687487;
+    font-size: 0.62rem;
+}
+
+.metric-heading {
+    margin-top: 23px;
+    color: #dce3ed;
+    font-size: 0.92rem;
+    font-weight: 550;
+}
+
+.metric-reading {
+    margin-top: 10px;
+    font-size: clamp(2.2rem, 4vw, 2.8rem);
+    font-weight: 650;
+    line-height: 1.12;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.metric-unit {
+    margin-left: 6px;
+    color: var(--pm-muted);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.metric-secondary {
+    margin-top: 7px;
+    color: var(--pm-muted);
+    font-size: 0.8rem;
+}
+
+.metric-progress {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #292e37;
+}
+
+    .metric-progress .progress-bar {
+        border-radius: inherit;
+        transition: width 300ms ease;
+    }
+
+.ram-bar {
+    background: linear-gradient(90deg, #4287ff, #71b5ff);
+}
+
+.metric-progress.vram-progress {
+    margin-top: 17px;
+    height: 8px;
+}
+
+.vram-progress .progress-bar {
+    background: linear-gradient(90deg, #8d79f6, #b49aff);
+}
+
+.progress-caption {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 9px;
+    color: var(--pm-muted);
+    font-size: 0.72rem;
+}
+
+.metric-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--pm-border);
+    color: var(--pm-muted);
+    font-size: 0.75rem;
+}
+
+.hardware-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.hardware-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+    .hardware-title h2 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 650;
+    }
+
+    .hardware-title p {
+        margin: 5px 0 0;
+        color: var(--pm-muted);
+        font-size: 0.8rem;
+        overflow-wrap: anywhere;
+    }
+
+.hardware-badge {
+    padding: 7px 10px;
+    border: 1px solid #39334e;
+    border-radius: 7px;
+    background: #252132;
+    color: #c0b0ff;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+}
+
+.metric-panel {
+    height: 100%;
+    padding: 19px;
+    border: 1px solid var(--pm-border);
+    border-radius: 12px;
+    background: var(--pm-panel);
+}
+
+.panel-label {
+    color: var(--pm-muted);
+    font-size: 0.8rem;
+}
+
+.panel-reading {
+    margin-top: 13px;
+    font-size: 2rem;
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+}
+
+    .panel-reading small {
+        margin-left: 5px;
+        color: var(--pm-muted);
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+.panel-description {
+    margin-top: 10px;
+    color: #737e8f;
+    font-size: 0.74rem;
+}
+
+.vram-section {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--pm-border);
+}
+
+.vram-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+    .vram-header h3 {
+        margin: 0;
+        font-size: 0.94rem;
+        font-weight: 650;
+    }
+
+    .vram-header p {
+        margin: 5px 0 0;
+        color: var(--pm-muted);
+        font-size: 0.77rem;
+    }
+
+.vram-capacity {
+    font-size: 0.9rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+    .vram-capacity small {
+        margin-left: 3px;
+        color: var(--pm-muted);
+        font-weight: 500;
+    }
+
+.capacity-divider {
+    padding: 0 4px;
+    color: var(--pm-muted);
+}
+
+.detail-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    height: 100%;
+    padding: 15px;
+    border: 1px solid var(--pm-border);
+    border-radius: 11px;
+    background: #191c23;
+}
+
+.detail-indicator {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    margin-top: 5px;
+    border-radius: 50%;
+}
+
+.indicator-blue {
+    background: var(--pm-blue);
+}
+
+.indicator-purple {
+    background: var(--pm-purple);
+}
+
+.indicator-orange {
+    background: var(--pm-orange);
+}
+
+.detail-label {
+    color: var(--pm-muted);
+    font-size: 0.75rem;
+}
+
+.detail-reading {
+    margin-top: 7px;
+    font-size: 1.05rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+    .detail-reading small {
+        color: var(--pm-muted);
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+.refresh-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #36517a;
+    border-radius: 9px;
+    background: #1b2b42;
+    color: #a9ceff;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease;
+}
+
+    .refresh-button:hover {
+        border-color: var(--pm-blue);
+        background: #233a59;
+    }
+
+    .refresh-button:focus-visible {
+        outline: 2px solid var(--pm-blue);
+        outline-offset: 3px;
+    }
+
+    .refresh-button:disabled {
+        opacity: 0.55;
+        cursor: wait;
+    }
+
+.refresh-symbol {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.empty-state {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 19px;
+    border: 1px dashed #353d49;
+    border-radius: 12px;
+    background: #12151a;
+}
+
+.empty-icon {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    place-items: center;
+    border: 1px solid #294438;
+    border-radius: 11px;
+    background: #1b2a25;
+    color: var(--pm-green);
+    font-size: 0.68rem;
+    font-weight: 800;
+}
+
+.empty-title {
+    font-size: 0.87rem;
+    font-weight: 600;
+}
+
+.empty-state p {
+    margin: 5px 0 0;
+    color: var(--pm-muted);
+    font-size: 0.77rem;
+    line-height: 1.5;
+}
+
+.dashboard-footer {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 0 8px;
+    color: #697486;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+}
+
+.footer-separator {
+    color: #414958;
+}
+
+@media (max-width: 575.98px) {
+    .dashboard {
+        padding-top: 25px !important;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        margin-bottom: 29px;
+    }
+
+        .dashboard-header h1 {
+            font-size: 2rem;
+        }
+
+    .subtitle {
+        max-width: 230px;
+        line-height: 1.5;
+    }
+
+    .status-pill {
+        gap: 0;
+        padding: 10px;
+        font-size: 0;
+    }
+
+    .status-dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .monitor-card {
+        padding: 17px;
+        border-radius: 13px;
+    }
+
+    .hardware-badge {
+        display: none;
+    }
+
+    .metric-reading {
+        font-size: 2.25rem;
+    }
+
+    .vram-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .empty-state {
+        align-items: flex-start;
+        padding: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.storage-card {
+    height: 100%;
+    padding: 20px;
+    border: 1px solid var(--pm-border);
+    border-radius: 13px;
+    background: var(--pm-card);
+    transition: border-color 180ms ease;
+}
+
+    .storage-card:hover {
+        border-color: #3a5148;
+    }
+
+.storage-card-header,
+.storage-card-title,
+.storage-usage-header {
+    display: flex;
+    align-items: center;
+}
+
+.storage-card-header {
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.storage-card-title {
+    min-width: 0;
+    gap: 13px;
+}
+
+.storage-device-info {
+    min-width: 0;
+}
+
+.storage-model {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.storage-volume {
+    margin-top: 6px;
+    color: var(--pm-muted);
+    font-size: 0.77rem;
+}
+
+.storage-separator {
+    margin: 0 4px;
+    color: #596475;
+}
+
+.storage-capacity {
+    flex-shrink: 0;
+    padding: 6px 9px;
+    border: 1px solid #294438;
+    border-radius: 7px;
+    background: #1b2a25;
+    color: var(--pm-green);
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+.storage-usage {
+    margin-top: 25px;
+}
+
+.storage-usage-header {
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 11px;
+    color: var(--pm-muted);
+    font-size: 0.76rem;
+}
+
+.storage-usage-percent {
+    color: var(--pm-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.storage-progress {
+    height: 7px;
+}
+
+.storage-progress-bar {
+    background: var(--pm-green);
+}
+
+.storage-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 21px;
+}
+
+.storage-stat {
+    padding: 13px;
+    border: 1px solid var(--pm-border);
+    border-radius: 10px;
+    background: var(--pm-panel);
+}
+
+.storage-stat-label {
+    color: var(--pm-muted);
+    font-size: 0.74rem;
+}
+
+.storage-stat-value {
+    margin-top: 8px;
+    font-size: 1.2rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+    .storage-stat-value small {
+        color: var(--pm-muted);
+        font-size: 0.75rem;
+        font-weight: 500;
+    }
+
+@media (max-width: 575.98px) {
+    .storage-card {
+        padding: 16px;
+    }
+
+    .storage-card-header {
+        align-items: flex-start;
+    }
+
+    .storage-capacity {
+        font-size: 0.68rem;
+    }
+
+    .storage-model {
+        font-size: 0.82rem;
+    }
+}

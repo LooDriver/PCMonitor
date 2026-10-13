@@ -1,9 +1,10 @@
 ﻿using PCMonitor.Api.DTO_Models;
+using PCMonitor.Api.Interfaces;
 using System.Runtime.InteropServices;
 
-namespace PCMonitor.Api.Metrics
+namespace PCMonitor.Api.Providers
 {
-    public class MemoryMetrics
+    public class MemoryMetricsProvider : IMemoryMetricsProvider
     {
         const double BytesInGiB = 1024 * 1024 * 1024;
 

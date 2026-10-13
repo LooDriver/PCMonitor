@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.SignalR;
-using PCMonitor.Api.Metrics;
+using PCMonitor.Api.Providers;
 using PCMonitor.Core.Hubs;
 
 namespace PCMonitor.Core.Workers
@@ -7,16 +7,15 @@ namespace PCMonitor.Core.Workers
     public class MetricsWorker : BackgroundService
     {
         private readonly IHubContext<MetricsHub> _hubContext;
-        private readonly MemoryMetrics _memInfo;
-        private readonly CpuMetrics _cpuInfo;
-        private readonly GpuMetrics _gpuInfo;
-
-        public MetricsWorker(IHubContext<MetricsHub> hubContext, MemoryMetrics memoryMetrics, CpuMetrics cpuMetrics, GpuMetrics gpuMetrics)
+        private readonly MemoryMetricsProvider _memoryProvider;
+        private readonly CpuMetricsProvider _cpuProvider;
+        private readonly GpuMetricsProvider _gpuProvider;
+        public MetricsWorker(IHubContext<MetricsHub> hubContext, MemoryMetricsProvider memoryMetrics, CpuMetricsProvider cpuMetrics, GpuMetricsProvider gpuMetrics)
         {
             _hubContext = hubContext;
-            _memInfo = memoryMetrics;
-            _cpuInfo = cpuMetrics;
-            _gpuInfo = gpuMetrics;
+            _memoryProvider = memoryMetrics;
+            _cpuProvider = cpuMetrics;
+            _gpuProvider = gpuMetrics;
         }
 
 
@@ -26,11 +25,11 @@ namespace PCMonitor.Core.Workers
             while (!stoppingToken.IsCancellationRequested)
             {
                 
-                var memory = _memInfo.GetMemoryInformation();
+                var memory = _memoryProvider.GetMemoryInformation();
 
-                var cpu = _cpuInfo.GetAverageCpuLoad();
+                var cpu = _cpuProvider.GetAverageCpuLoad();
 
-                var gpu = _gpuInfo.GetGpuMetrics();
+                var gpu = _gpuProvider.GetGpuInformation();
 
                 await _hubContext.Clients.All.SendAsync("ReceiveMetrics", memory, cpu, gpu, stoppingToken);
 

@@ -1,5 +1,5 @@
 ﻿using Microsoft.AspNetCore.Cors.Infrastructure;
-using PCMonitor.Api.Metrics;
+using PCMonitor.Api.Providers;
 using PCMonitor.Core.Hubs;
 using PCMonitor.Core.Workers;
 using System.Text.Json.Serialization;
@@ -30,9 +30,10 @@ namespace PCMonitor.Core
         public virtual void ConfigureDependencies(IServiceCollection services)
         {
             services.AddSignalR();
-            services.AddSingleton<MemoryMetrics>();
-            services.AddSingleton<CpuMetrics>();
-            services.AddSingleton<GpuMetrics>();
+            services.AddSingleton<MemoryMetricsProvider>();
+            services.AddSingleton<CpuMetricsProvider>();
+            services.AddSingleton<GpuMetricsProvider>();
+            services.AddSingleton<StorageMetricsProvider>();
             services.AddHostedService<MetricsWorker>();
         }
 

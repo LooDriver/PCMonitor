@@ -4,6 +4,6 @@ export interface CpuDTO {
     cpuLoad:number
 }
 
-export function setCpuElements(cpu: CpuDTO) {
+export function setupCpuElements(cpu: CpuDTO) {
     setTextContent(document.getElementById("pCpu") as HTMLElement, `${cpu.cpuLoad}%`);
 }

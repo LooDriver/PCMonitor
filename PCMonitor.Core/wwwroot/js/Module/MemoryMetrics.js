@@ -1,6 +1,6 @@
-import { setTextContent } from '../Utils/additionalUtils';
-export function setMemoryElements(memory) {
-    setTextContent(document.getElementById("pAvailable"), memory.availableMemory);
-    setTextContent(document.getElementById("pTotal"), memory.totalMemory);
-    setTextContent(document.getElementById("pUsed"), `${memory.memoryLoad}%`);
+import { setTextContent, setProgressBar } from '../Utils/additionalUtils';
+export function setupMemoryElements(memory) {
+    setTextContent(document.getElementById("memoryUsed"), Math.round((memory.totalMemory - memory.availableMemory) * 10) / 10);
+    setTextContent(document.getElementById("memoryTotal"), memory.totalMemory);
+    setProgressBar(document.getElementById("memoryLoad"), memory.memoryLoad);
 }

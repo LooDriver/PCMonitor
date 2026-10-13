@@ -2,6 +2,9 @@
 {
     public class CpuDTO
     {
-        public int CpuLoad { get; set; }
+        public float? CPULoad { get; set; }
+        public float? CPUFrequency { get; set; }
+        public float? CPUTemperature { get; set; }
+
     }
 }

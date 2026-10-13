@@ -1,13 +1,19 @@
 ﻿using LibreHardwareMonitor.Hardware;
 using PCMonitor.Api.DTO_Models;
+using PCMonitor.Api.Interfaces;
 using PCMonitor.Api.Models;
 
-namespace PCMonitor.Api.Metrics
+namespace PCMonitor.Api.Providers
 {
-    public class GpuMetrics
+    public class GpuMetricsProvider : IGpuMetricsProvider
     {
         private readonly Computer _computer = new Computer { IsGpuEnabled = true };
-        public GpuDTO GetGpuMetrics()
+       
+        /// <summary>
+        /// Функция которая собирает метрики о видеокарте
+        /// </summary>
+        /// <returns>Обьект класса GpuDTO</returns>
+        public GpuDTO GetGpuInformation()
         {
             _computer.Open();
             var gpuInfo = _computer.Hardware.First(hardware => hardware.HardwareType == HardwareType.GpuNvidia);
