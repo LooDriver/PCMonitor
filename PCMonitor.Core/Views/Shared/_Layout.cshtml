@@ -22,6 +22,10 @@
                 <div class="eyebrow">HARDWARE MONITORING</div>
                 <h1>PC Monitor<span class="title-dot">.</span></h1>
                 <p class="subtitle">Состояние оборудования твоего ПК</p>
+                <p class="metric-secondary mt-1 mb-0">
+                    Операционная система:
+                    <span class="text-light">@System.Runtime.InteropServices.RuntimeInformation.OSDescription</span>
+                </p>
             </div>
 
             <div class="status-pill">
@@ -43,7 +47,10 @@
                         <span class="metric-category">MEMORY</span>
                     </div>
 
-                    <div class="metric-heading">Оперативная память</div>
+                    <div class="metric-heading-row">
+                        <div class="metric-heading">Оперативная память</div>
+                        <span class="metric-state metric-state--loading" data-metric-status="memory">Ожидание данных</span>
+                    </div>
 
                     <div class="metric-reading">
                         <span id="memoryUsed">0</span>
@@ -78,7 +85,10 @@
                         <span class="metric-category">PROCESSOR</span>
                     </div>
 
-                    <div class="metric-heading">Процессор</div>
+                    <div class="metric-heading-row">
+                        <div class="metric-heading">Процессор</div>
+                        <span class="metric-state metric-state--loading" data-metric-status="cpu">Ожидание данных</span>
+                    </div>
 
                     <div class="metric-reading">
                         <span id="pCpu">0%</span>
@@ -120,7 +130,10 @@
 
                 <div class="col-12 col-md-6">
                     <div class="metric-panel">
-                        <div class="panel-label">Загрузка GPU</div>
+                        <div class="panel-heading-row">
+                            <div class="panel-label">Загрузка GPU</div>
+                            <span class="metric-state metric-state--loading" data-metric-status="gpu-load">Ожидание</span>
+                        </div>
 
                         <div class="panel-reading">
                             <span id="gpuLoad">0</span><small>%</small>
@@ -134,7 +147,10 @@
 
                 <div class="col-12 col-md-6">
                     <div class="metric-panel">
-                        <div class="panel-label">Температура GPU</div>
+                        <div class="panel-heading-row">
+                            <div class="panel-label">Температура GPU</div>
+                            <span class="metric-state metric-state--loading" data-metric-status="gpu-temperature">Ожидание</span>
+                        </div>
 
                         <div class="panel-reading">
                             <span id="gpuTemperature">0</span><small>°C</small>
@@ -153,6 +169,7 @@
                     <div>
                         <h3>Видеопамять</h3>
                         <p>Использование VRAM</p>
+                        <span class="metric-state metric-state--loading" data-metric-status="vram">Ожидание данных</span>
                     </div>
 
                     <div class="vram-capacity">
@@ -248,23 +265,33 @@
 
                         <div class="storage-stats">
                             <div class="storage-stat">
-                                <span>Исходный обьем диска</span>
+                                <span class="storage-stat-label">Общий объём</span>
                                 <strong class="storage-total-size"></strong>
                             </div>
                             <div class="storage-stat">
-                                <span>Занято</span>
+                                <span class="storage-stat-label">Занято</span>
                                 <strong class="storage-used"></strong>
                             </div>
 
                             <div class="storage-stat">
-                                <span>Свободно</span>
+                                <span class="storage-stat-label">Свободно</span>
                                 <strong class="storage-free"></strong>
                             </div>
                         </div>
                     </article>
                 </div>
             </template>
-            <div id="storageList" class="row g-3 mt-2"></div>
+            <div id="storageList" class="row g-3 mt-2">
+                <div class="col-12" data-storage-placeholder>
+                    <div class="metric-empty-state">
+                        <span class="metric-empty-state__icon">…</span>
+                        <div>
+                            <div class="metric-empty-state__title">Получение информации о накопителях</div>
+                            <p>Данные появятся после первого успешного обновления.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
         </section>
 

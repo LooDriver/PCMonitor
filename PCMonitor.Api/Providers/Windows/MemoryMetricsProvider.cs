@@ -1,8 +1,9 @@
 ﻿using PCMonitor.Api.DTO_Models;
+using PCMonitor.Api.DTO_Models.Models;
 using PCMonitor.Api.Interfaces;
 using System.Runtime.InteropServices;
 
-namespace PCMonitor.Api.Providers
+namespace PCMonitor.Api.Providers.Windows
 {
     public class MemoryMetricsProvider : IMemoryMetricsProvider
     {
@@ -12,17 +13,31 @@ namespace PCMonitor.Api.Providers
         [DllImport("kernel32.dll", CharSet = CharSet.Auto, EntryPoint = "GlobalMemoryStatusEx", SetLastError = true)]
         private static extern bool _GlobalMemoryStatusEx(ref MEMORYSTATUSEX lpBuffer);
 
+        /// <summary>
+        /// Функция получения полный обьем, доступного и загруженности ОЗУ в Windows
+        /// </summary>
+        /// <returns>DTO модель ОЗУ</returns>
         public MemoryDTO GetMemoryInformation()
         {
             MEMORYSTATUSEX mEMORYSTATUSEX = new MEMORYSTATUSEX();
-            _GlobalMemoryStatusEx(ref mEMORYSTATUSEX);
+            if (_GlobalMemoryStatusEx(ref mEMORYSTATUSEX))
+            {
 
+                return new MemoryDTO
+                {
+                    Available = mEMORYSTATUSEX.ullAvailPhys / BytesInGiB,
+                    Load = mEMORYSTATUSEX.dwMemoryLoad,
+                    Total = mEMORYSTATUSEX.ullTotalPhys / BytesInGiB,
+                    Status = MetricsStatus.Available
+                    
+                };
+            }
             return new MemoryDTO
             {
-                AvailableMemory = Math.Round(mEMORYSTATUSEX.ullAvailPhys / BytesInGiB, 2),
-                MemoryLoad = mEMORYSTATUSEX.dwMemoryLoad,
-                TotalMemory = Math.Round(mEMORYSTATUSEX.ullTotalPhys / BytesInGiB, 2)
-
+                Available = 0,
+                Load = 0,
+                Total = 0,
+                Status = MetricsStatus.Unavailable
             };
         }
     }

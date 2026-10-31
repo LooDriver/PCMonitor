@@ -680,3 +680,144 @@ body {
         font-size: 0.82rem;
     }
 }
+
+
+/* Metric availability states */
+.metric-heading-row,
+.panel-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+    .metric-heading-row .metric-heading {
+        margin-top: 23px;
+    }
+
+.metric-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 5px 8px;
+    border: 1px solid var(--pm-border);
+    border-radius: 999px;
+    color: var(--pm-muted);
+    background: #1b1f27;
+    font-size: 0.65rem;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+    .metric-state::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+        flex: 0 0 6px;
+    }
+
+.metric-state--loading {
+    color: #9aa6b8;
+}
+
+.metric-state--available {
+    color: var(--pm-green);
+    border-color: #285343;
+    background: #172820;
+}
+
+.metric-state--unavailable {
+    color: var(--pm-orange);
+    border-color: #5a452c;
+    background: #292117;
+}
+
+.metric-state--error {
+    color: #ff8585;
+    border-color: #5a3035;
+    background: #291a1d;
+}
+
+.metric-value--unavailable {
+    color: #7f8998;
+}
+
+    .metric-value--unavailable::after {
+        content: "—";
+    }
+
+.metric-help {
+    margin-top: 8px;
+    color: var(--pm-muted);
+    font-size: 0.72rem;
+    line-height: 1.45;
+}
+
+.metric-panel .metric-state {
+    margin-top: 9px;
+}
+
+.metric-empty-state {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    border: 1px dashed #353d49;
+    border-radius: 12px;
+    background: #12151a;
+}
+
+.metric-empty-state__icon {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+    border: 1px solid var(--pm-border);
+    border-radius: 11px;
+    background: var(--pm-panel);
+    color: var(--pm-blue);
+    font-weight: 800;
+}
+
+.metric-empty-state__title {
+    color: var(--pm-text);
+    font-size: 0.85rem;
+    font-weight: 650;
+}
+
+.metric-empty-state p {
+    margin: 4px 0 0;
+    color: var(--pm-muted);
+    font-size: 0.75rem;
+    line-height: 1.45;
+}
+
+.storage-stat-label {
+    display: block;
+    color: var(--pm-muted);
+    font-size: 0.74rem;
+}
+
+.storage-stat-value {
+    display: block;
+    margin-top: 8px;
+    font-size: 1.2rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 575.98px) {
+    .metric-heading-row {
+        align-items: flex-start;
+    }
+
+    .metric-state {
+        font-size: 0.61rem;
+    }
+}

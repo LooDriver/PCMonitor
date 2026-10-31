@@ -1,8 +1,9 @@
 ﻿using PCMonitor.Api.DTO_Models;
+using PCMonitor.Api.DTO_Models.Models;
 using PCMonitor.Api.Interfaces;
 using System.Management;
 
-namespace PCMonitor.Api.Providers
+namespace PCMonitor.Api.Providers.Windows
 {
     public class StorageMetricsProvider : IStorageMetricsProvider
     {
@@ -25,12 +26,12 @@ namespace PCMonitor.Api.Providers
                     foreach (ManagementObject logicalDrive in partition.GetRelated("Win32_LogicalDisk", "Win32_LogicalDiskToPartition", null, null, "Dependent", "Antecedent", false, null))
                     {
                         _driveInfo = new DriveInfo((string)logicalDrive["DeviceID"]);
-                        _storageDTO.Add(new StorageDTO((string)disk["Model"], (string)logicalDrive["DeviceID"], Math.Round((UInt64)partition["Size"] / BytesInGiB, 2), Math.Round((_driveInfo.TotalSize - _driveInfo.TotalFreeSpace) / BytesInGiB, 2), Math.Round(_driveInfo.TotalFreeSpace / BytesInGiB, 2)));
+                        _storageDTO.Add(new StorageDTO((string)disk["Model"], (string)logicalDrive["DeviceID"], (UInt64)partition["Size"] / BytesInGiB, (_driveInfo.TotalSize - _driveInfo.TotalFreeSpace) / BytesInGiB, _driveInfo.TotalFreeSpace / BytesInGiB, MetricsStatus.Available));
                     }
                 }
             }
             return _storageDTO;
         }
-        
+
     }
 }

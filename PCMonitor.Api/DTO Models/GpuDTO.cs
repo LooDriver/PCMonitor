@@ -1,14 +1,17 @@
-﻿using PCMonitor.Api.Models;
+﻿using PCMonitor.Api.DTO_Models.Models;
+using PCMonitor.Api.Models;
 
 namespace PCMonitor.Api.DTO_Models
 {
     public class GpuDTO
     {
-        public string? GPUName { get; set; }
-        public float? GPUTemperature { get; set; }
-        public float? GPULoad { get; set; }
+        public string? Model { get; set; }
+        public float? Temperature { get; set; }
+        public float? Load { get; set; }
 
-        public GpuVRAM? GpuVRAM { get; set; }
+        public GpuVRAM? VRAM { get; set; }
+        public MetricsStatus Status { get; set; }
+
 
     }
 }

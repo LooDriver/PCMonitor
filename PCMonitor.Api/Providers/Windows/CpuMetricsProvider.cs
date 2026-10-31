@@ -1,8 +1,9 @@
 ﻿using LibreHardwareMonitor.Hardware;
 using PCMonitor.Api.DTO_Models;
 using PCMonitor.Api.Interfaces;
+using PCMonitor.Api.DTO_Models.Models;
 
-namespace PCMonitor.Api.Providers
+namespace PCMonitor.Api.Providers.Windows
 {
 
     public class CpuMetricsProvider : ICpuMetricsProvider
@@ -13,11 +14,18 @@ namespace PCMonitor.Api.Providers
             _computer.Open();
             var cpuInfo = _computer.Hardware.First(cpu => cpu.HardwareType == HardwareType.Cpu);
             cpuInfo.Update();
+            if (cpuInfo != null)
+            {
+                return new CpuDTO
+                {
+                    Load = (cpuInfo.Sensors.FirstOrDefault(load => load.SensorType == SensorType.Load && load.Name == "CPU Total").Value ?? 0),
+                    Status = MetricsStatus.Available
+                };
+            }
             return new CpuDTO
             {
-                CPULoad = (cpuInfo.Sensors.FirstOrDefault(load => load.SensorType == SensorType.Load && load.Name == "CPU Total").Value ?? 0),
-                CPUFrequency = (cpuInfo.Sensors.FirstOrDefault(freq => freq.SensorType == SensorType.Clock && freq.Name == "Cores (Average)").Value ?? 0),
-                CPUTemperature = (cpuInfo.Sensors.FirstOrDefault(temperature => temperature.SensorType == SensorType.Temperature && temperature.Name == "Core (Tctl/Tdie)").Value ?? 0),
+                Load = 0,
+                Status = MetricsStatus.Unavailable
             };
         }
     }

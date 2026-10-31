@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Cors.Infrastructure;
-using PCMonitor.Api.Providers;
+﻿using PCMonitor.Api.Interfaces;
 using PCMonitor.Core.Hubs;
 using PCMonitor.Core.Workers;
+using System.Runtime.InteropServices;
 using System.Text.Json.Serialization;
 
+using WindowsPlatform = PCMonitor.Api.Providers.Windows;
+using LinuxPlatform = PCMonitor.Api.Providers.Linux;
 
 namespace PCMonitor.Core
 {
@@ -17,7 +19,7 @@ namespace PCMonitor.Core
         {
             _configuration = configuration;
             _currentEnvironment = currentEnvironment;
-            
+
         }
 
 
@@ -29,11 +31,11 @@ namespace PCMonitor.Core
 
         public virtual void ConfigureDependencies(IServiceCollection services)
         {
-            services.AddSignalR();
-            services.AddSingleton<MemoryMetricsProvider>();
-            services.AddSingleton<CpuMetricsProvider>();
-            services.AddSingleton<GpuMetricsProvider>();
-            services.AddSingleton<StorageMetricsProvider>();
+            services.AddSignalR().AddJsonProtocol(options =>
+            {
+                options.PayloadSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+            });
+            CurrentPlatform(services);
             services.AddHostedService<MetricsWorker>();
         }
 
@@ -51,6 +53,29 @@ namespace PCMonitor.Core
                 endpoints.MapHub<MetricsHub>("/metrics");
             });
         }
+        public void CurrentPlatform(IServiceCollection services)
+        {
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                services.AddSingleton<IPlatformProvider, WindowsPlatform.WindowsPlatformProvider>();
+                services.AddSingleton<WindowsPlatform.MemoryMetricsProvider>();
+                services.AddSingleton<WindowsPlatform.CpuMetricsProvider>();
+                services.AddSingleton<WindowsPlatform.GpuMetricsProvider>();
+                services.AddSingleton<WindowsPlatform.StorageMetricsProvider>();
 
+            }
+            else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+            {
+                services.AddSingleton<IPlatformProvider, LinuxPlatform.LinuxPlatformProvider>();
+                services.AddSingleton<LinuxPlatform.MemoryMetricsProvider>();
+                services.AddSingleton<LinuxPlatform.CpuMetricsProvider>();
+                services.AddSingleton<LinuxPlatform.GpuMetricsProvider>();
+                services.AddSingleton<LinuxPlatform.StorageMetricsProvider>();
+            }
+            else
+            {
+                throw new PlatformNotSupportedException("Текущая система не поддерживается");
+            }
+        }
     }
 }

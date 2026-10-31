@@ -7,20 +7,15 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
-import { setupMemoryElements } from './Module/MemoryMetrics';
-import { setupCpuElements } from './Module/CpuMetrics';
-import { setupGpuElements } from './Module/GpuMetrics';
-import { setupStorageElements } from './Module/StorageMetrics';
+import { updateMetrics, updateStorageMetrics } from './Metrics';
 const connection = new signalR.HubConnectionBuilder().withUrl("/metrics").build();
 document.addEventListener('DOMContentLoaded', () => __awaiter(void 0, void 0, void 0, function* () {
-    connection.on("ReceiveMetrics", (memory, cpu, gpu) => {
-        setupMemoryElements(memory);
-        setupCpuElements(cpu);
-        setupGpuElements(gpu);
+    connection.on("ReceiveMetrics", (data) => {
+        updateMetrics(data);
     });
     try {
         yield connection.start();
-        setupStorageElements(yield connection.invoke("GetStorage"));
+        updateStorageMetrics(yield connection.invoke("GetStorage"));
     }
     catch (err) {
         console.error(err);
@@ -30,5 +25,5 @@ document.addEventListener('click', (event) => __awaiter(void 0, void 0, void 0, 
     const target = event.target.closest('#refreshStorage');
     if (!target)
         return;
-    setupStorageElements(yield connection.invoke("GetStorage"));
+    updateStorageMetrics(yield connection.invoke("GetStorage"));
 }));

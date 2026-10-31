@@ -19,6 +19,7 @@
 
   <ItemGroup>
     <Folder Include="Scripts\Utils\" />
+    <Folder Include="Scripts\DTO\" />
     <Folder Include="wwwroot\js\" />
   </ItemGroup>
 

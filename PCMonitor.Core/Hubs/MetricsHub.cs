@@ -1,17 +1,17 @@
 ﻿using Microsoft.AspNetCore.SignalR;
 using PCMonitor.Api.DTO_Models;
-using PCMonitor.Api.Providers;
+using PCMonitor.Api.Interfaces;
 
 namespace PCMonitor.Core.Hubs
 {
     public class MetricsHub : Hub
     {
-        private readonly StorageMetricsProvider _storageMetricsProvider;
+        private readonly IPlatformProvider _platformProvider;
 
-        public MetricsHub(StorageMetricsProvider storageMetricsProvider)
+        public MetricsHub(IPlatformProvider platformProvider)
         {
-            _storageMetricsProvider = storageMetricsProvider;
+            _platformProvider = platformProvider;
         }
-        public async Task<List<StorageDTO>> GetStorage() => _storageMetricsProvider.GetStorageInformation();
+        public async Task<List<StorageDTO>> GetStorage() => _platformProvider.GetStorageInformation();
     }
 }
