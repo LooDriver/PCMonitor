@@ -3,9 +3,12 @@ using PCMonitor.Core.Hubs;
 using PCMonitor.Core.Workers;
 using System.Runtime.InteropServices;
 using System.Text.Json.Serialization;
+using PCMonitor.Api.Providers.Linux.Interfaces;
 
 using WindowsPlatform = PCMonitor.Api.Providers.Windows;
 using LinuxPlatform = PCMonitor.Api.Providers.Linux;
+using PCMonitor.Api.Providers.Linux.Readers;
+
 
 namespace PCMonitor.Core
 {
@@ -67,6 +70,10 @@ namespace PCMonitor.Core
             else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
             {
                 services.AddSingleton<IPlatformProvider, LinuxPlatform.LinuxPlatformProvider>();
+                services.AddSingleton<ICpuTicksReader, ProcCpuTicksReader>();
+                services.AddSingleton<IMemoryInfoReader, ProcMemoryInfoReader>();
+
+
                 services.AddSingleton<LinuxPlatform.MemoryMetricsProvider>();
                 services.AddSingleton<LinuxPlatform.CpuMetricsProvider>();
                 services.AddSingleton<LinuxPlatform.GpuMetricsProvider>();

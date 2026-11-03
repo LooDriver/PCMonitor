@@ -1,11 +1,19 @@
 ﻿using PCMonitor.Api.DTO_Models;
 using PCMonitor.Api.DTO_Models.Models;
+using PCMonitor.Api.Providers.Linux.Interfaces;
 
 namespace PCMonitor.Api.Providers.Linux
 {
     public class MemoryMetricsProvider
     {
+        private readonly IMemoryInfoReader _memoryInfoReader;
+
         const double BytesInGiB = 1024 * 1024 * 1024;
+
+        public MemoryMetricsProvider(IMemoryInfoReader memoryInfoReader)
+        {
+            _memoryInfoReader = memoryInfoReader;
+        }
 
         /// <summary>
         /// Функция получения полный обьем, доступного и загруженности ОЗУ в Linux
@@ -13,14 +21,18 @@ namespace PCMonitor.Api.Providers.Linux
         /// <returns>DTO модель ОЗУ</returns>
         public MemoryDTO GetMemoryInformation()
         {
-            MemoryDTO memoryDTO = new MemoryDTO();
-            using (StreamReader reader = new StreamReader(File.OpenRead("/proc/meminfo")))
-            {
+            string[] rawMemoryInfo = _memoryInfoReader.RawMemoryData();
+            
+            bool hasAvailable = false, hasTotal = false;
+            double total = 0, available = 0;
 
-                string line;
-                while ((line = reader.ReadLine()) != null)
+            for (int i = 0; i < rawMemoryInfo.Length; i++)
+            {
+                string line = rawMemoryInfo[i];
+
+                if (line.IndexOf(':') > 0)
                 {
-                    string keyName = line.Substring(0, line.IndexOf(':'));
+                    string keyName = rawMemoryInfo[i][..rawMemoryInfo[i].IndexOf(':')];
 
                     switch (keyName.ToLower())
                     {
@@ -28,7 +40,8 @@ namespace PCMonitor.Api.Providers.Linux
                             {
                                 if (double.TryParse(ClearString(line), out double totalMemory))
                                 {
-                                    memoryDTO.Total = (totalMemory * 1024.0) / BytesInGiB;
+                                    total = (totalMemory * 1024.0) / BytesInGiB;
+                                    hasTotal = true;
                                 }
                                 break;
                             }
@@ -36,19 +49,31 @@ namespace PCMonitor.Api.Providers.Linux
                             {
                                 if (double.TryParse(ClearString(line), out double availableMemory))
                                 {
-                                    memoryDTO.Available = (availableMemory * 1024.0) / BytesInGiB;
+                                    available = (availableMemory * 1024.0) / BytesInGiB;
+                                    hasAvailable = true;
                                 }
                                 break;
                             }
                     }
-
-                    if(memoryDTO.Total != 0 && memoryDTO.Available != 0) { break; }
-
                 }
             }
-            memoryDTO.Load = (uint)((memoryDTO.Total - memoryDTO.Available) / memoryDTO.Total * 100);
-            memoryDTO.Status = MetricsStatus.Available;
-            return memoryDTO;
+            if (hasTotal && hasAvailable && total > 0 && available >= 0 && available <= total)
+            {
+                return new MemoryDTO
+                {
+                    Total = total,
+                    Available = available,
+                    Load = (uint)((total - available) / total * 100),
+                    Status = MetricsStatus.Available,
+                };
+            }
+            return new MemoryDTO
+            {
+                Total = total,
+                Available = available,
+                Load = 0,
+                Status = MetricsStatus.Unavailable
+            };
         }
 
         private string ClearString(string text) => text[(text.IndexOf(':') + 1)..].Trim().Split(' ')[0];
