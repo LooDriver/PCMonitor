@@ -137,6 +137,7 @@ function updateMemoryMetrics(memory: MemoryDTO): void {
     }
 }
 
+
 function createCardStorage(storage: StorageDTO[]): void {
     const template = document.getElementById("storageCardTemplate") as HTMLTemplateElement;
     const storageList = document.getElementById("storageList") as HTMLElement;
@@ -145,47 +146,49 @@ function createCardStorage(storage: StorageDTO[]): void {
 
     storageList.replaceChildren();
 
-    const availableStorage = storage.filter(
-        item => item.status === MetricsStatus.Available
-    );
-
-    if (availableStorage.length === 0) {
+    if (storage.length === 0) {
         const message = document.createElement("div");
         message.className = "col-12";
 
-        const unavailable = storage.length > 0;
         message.innerHTML = `
             <div class="metric-empty-state">
-                <span class="metric-empty-state__icon">${unavailable ? "!" : "…"}</span>
+                <span class="metric-empty-state__icon">…</span>
                 <div>
                     <div class="metric-empty-state__title">
-                        ${unavailable ? "Информация о накопителях недоступна" : "Накопители не обнаружены"}
+                        Накопители не обнаружены
                     </div>
                     <p>
-                        ${unavailable
-                            ? "Не удалось получить данные ни об одном накопителе."
-                            : "Система не вернула список доступных накопителей."}
+                        Система не вернула список накопителей.
                     </p>
                 </div>
             </div>`;
+
         storageList.appendChild(message);
         return;
     }
 
-    for (const item of availableStorage) {
+    for (const item of storage) {
         const card = template.content.cloneNode(true) as DocumentFragment;
 
-        card.querySelector<HTMLElement>(".storage-model")!.textContent =
-            item.model || "Модель не определена";
-        card.querySelector<HTMLElement>(".storage-volume")!.textContent =
-            item.logicalDrive;
+        const model = card.querySelector<HTMLElement>(".storage-model")!;
+        const volume = card.querySelector<HTMLElement>(".storage-volume")!;
+
+        model.textContent = item.status === MetricsStatus.Available
+            ? item.model || "Модель не определена"
+            : "Unknown";
+
+        volume.textContent = item.logicalDrive;
+
         card.querySelector<HTMLElement>(".storage-total-size")!.textContent =
             `${item.totalSize.toFixed(2)} GiB`;
+
         card.querySelector<HTMLElement>(".storage-used")!.textContent =
             `${item.usedSpace.toFixed(2)} GiB`;
+
         card.querySelector<HTMLElement>(".storage-free")!.textContent =
             `${item.availableSpace.toFixed(2)} GiB`;
 
         storageList.appendChild(card);
     }
 }
+

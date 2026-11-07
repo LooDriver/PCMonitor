@@ -1,13 +1,13 @@
 ﻿using PCMonitor.Api.Interfaces;
+using PCMonitor.Api.Providers.Linux;
+using PCMonitor.Api.Providers.Linux.Interfaces;
+using PCMonitor.Api.Providers.Linux.Readers;
 using PCMonitor.Core.Hubs;
 using PCMonitor.Core.Workers;
 using System.Runtime.InteropServices;
 using System.Text.Json.Serialization;
-using PCMonitor.Api.Providers.Linux.Interfaces;
-
-using WindowsPlatform = PCMonitor.Api.Providers.Windows;
 using LinuxPlatform = PCMonitor.Api.Providers.Linux;
-using PCMonitor.Api.Providers.Linux.Readers;
+using WindowsPlatform = PCMonitor.Api.Providers.Windows;
 
 
 namespace PCMonitor.Core
@@ -72,6 +72,7 @@ namespace PCMonitor.Core
                 services.AddSingleton<IPlatformProvider, LinuxPlatform.LinuxPlatformProvider>();
                 services.AddSingleton<ICpuTicksReader, ProcCpuTicksReader>();
                 services.AddSingleton<IMemoryInfoReader, ProcMemoryInfoReader>();
+                services.AddSingleton<IStorageInfoReader, ProcStorageInfoReader>();
 
 
                 services.AddSingleton<LinuxPlatform.MemoryMetricsProvider>();

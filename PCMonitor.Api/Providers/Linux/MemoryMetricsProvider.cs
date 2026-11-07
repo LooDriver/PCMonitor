@@ -16,7 +16,7 @@ namespace PCMonitor.Api.Providers.Linux
         }
 
         /// <summary>
-        /// Функция получения полный обьем, доступного и загруженности ОЗУ в Linux
+        /// Функция получения полного обьема, доступного и загруженности ОЗУ в Linux
         /// </summary>
         /// <returns>DTO модель ОЗУ</returns>
         public MemoryDTO GetMemoryInformation()

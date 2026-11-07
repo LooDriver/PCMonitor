@@ -1,88 +1,33 @@
 ﻿using PCMonitor.Api.DTO_Models;
-using System.Runtime.InteropServices;
-using PCMonitor.Api.DTO_Models.Models;
+using PCMonitor.Api.Providers.Linux.Readers.Structures;
 
 namespace PCMonitor.Api.Providers.Linux
 {
     public class StorageMetricsProvider
     {
+        private readonly IStorageInfoReader _storageReader;
+
+        public StorageMetricsProvider(IStorageInfoReader storageReader)
+        {
+            _storageReader = storageReader;
+        }
         const double BytesInGiB = 1024 * 1024 * 1024;
+        public List<StorageDTO> GetStorageInformation() => CalculateTotalSpace();
 
-        [DllImport("libc", SetLastError = true, EntryPoint = "statvfs")]
-        private static extern int Statvfs([MarshalAs(UnmanagedType.LPUTF8Str)] string path, out StatvfsBuffer buffer);
-
-        public List<StorageDTO> GetStorageInformation() => CalculateTotalSpace(GetMountedFileSystems());
-
-        private List<StorageDTO> CalculateTotalSpace(List<string> mountPoints)
+        private List<StorageDTO> CalculateTotalSpace()
         {
             List<StorageDTO> storageInfo = new List<StorageDTO>();
-            foreach (string mountPoint in mountPoints)
+            foreach (var item in _storageReader.GetDevicesModels())
             {
-                if (Statvfs(mountPoint, out StatvfsBuffer buffer) == 0)
+                if (_storageReader.TryGetFileSystemStats(item.MountPoint, out StatvfsBuffer buffer))
                 {
                     double total = (double)buffer.f_blocks * buffer.f_frsize;
                     double free = (double)buffer.f_bfree * buffer.f_frsize;
                     double available = (double)buffer.f_bavail * buffer.f_frsize;
-                    storageInfo.Add(new StorageDTO("", mountPoint, total / BytesInGiB, available / BytesInGiB, (total - free) / BytesInGiB, MetricsStatus.Available));
+                    storageInfo.Add(new StorageDTO(item.DeviceName, item.MountPoint, total / BytesInGiB, available / BytesInGiB, (total - free) / BytesInGiB, item.Status));
                 }
             }
             return storageInfo;
         }
-
-        private List<string> GetMountedFileSystems()
-        {
-            List<string> mountPoints = new();
-
-            using StreamReader reader = new("/proc/mounts");
-
-            string? line;
-
-            while ((line = reader.ReadLine()) != null)
-            {
-                string[] parts = line.Split(' ');
-
-                if (parts.Length < 3)
-                    continue;
-
-                string device = parts[0];
-                string mountPoint = parts[1];
-                string fileSystem = parts[2];
-
-                if (fileSystem == "ext4" || fileSystem == "9p")
-                {
-                    if (!mountPoint.Contains("distro") && !mountPoint.Contains("drivers"))
-                    {
-                        mountPoints.Add(mountPoint);
-                    }
-                }
-            }
-
-            return mountPoints;
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct StatvfsBuffer
-        {
-            public ulong f_bsize;
-            public ulong f_frsize;
-
-            public ulong f_blocks;
-            public ulong f_bfree;
-            public ulong f_bavail;
-
-            public ulong f_files;
-            public ulong f_ffree;
-            public ulong f_favail;
-
-            public ulong f_fsid;
-            public ulong f_flag;
-            public ulong f_namemax;
-
-            public uint f_type;
-
-            [MarshalAs(UnmanagedType.ByValArray, SizeConst = 5)]
-            public int[] f_spare;
-        }
-
     }
 }
