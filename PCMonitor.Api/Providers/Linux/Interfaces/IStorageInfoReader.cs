@@ -5,7 +5,7 @@ namespace PCMonitor.Api.Providers.Linux
 {
     public interface IStorageInfoReader
     {
-        List<(string Device, string MountPoint, string FileSystem)> GetMountedFileSystems();
+        List<(string Device, string MountPoint)> GetMountedFileSystems();
 
         bool TryGetFileSystemStats(string mountPoint, out StatvfsBuffer buffer);
 

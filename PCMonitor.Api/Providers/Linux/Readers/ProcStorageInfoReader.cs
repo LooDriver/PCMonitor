@@ -38,9 +38,9 @@ namespace PCMonitor.Api.Providers.Linux.Readers
             return devices;
         }
 
-        public List<(string Device, string MountPoint, string FileSystem)> GetMountedFileSystems()
+        public List<(string Device, string MountPoint)> GetMountedFileSystems()
         {
-            List<(string Device, string MountPoint, string FileSystem)> mountPoints = new();
+            List<(string Device, string MountPoint)> mountPoints = new();
 
             using StreamReader reader = new("/proc/mounts");
 
@@ -63,7 +63,7 @@ namespace PCMonitor.Api.Providers.Linux.Readers
                 if (mountPoint.Contains("distro") || mountPoint.Contains("drivers"))
                     continue;
 
-                mountPoints.Add((device, mountPoint, fileSystem));
+                mountPoints.Add((device, mountPoint));
             }
 
             return mountPoints;

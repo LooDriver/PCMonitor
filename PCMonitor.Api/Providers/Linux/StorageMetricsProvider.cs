@@ -24,7 +24,7 @@ namespace PCMonitor.Api.Providers.Linux
                     double total = (double)buffer.f_blocks * buffer.f_frsize;
                     double free = (double)buffer.f_bfree * buffer.f_frsize;
                     double available = (double)buffer.f_bavail * buffer.f_frsize;
-                    storageInfo.Add(new StorageDTO(item.DeviceName, item.MountPoint, total / BytesInGiB, available / BytesInGiB, (total - free) / BytesInGiB, item.Status));
+                    storageInfo.Add(new StorageDTO(item.DeviceName,item.MountPoint,total / BytesInGiB, (total - free) / BytesInGiB, available / BytesInGiB, item.Status));
                 }
             }
             return storageInfo;
