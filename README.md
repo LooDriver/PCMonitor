@@ -1,6 +1,8 @@
 # PC Monitor
 
-[English](#pc-monitor) | [Русский](#pc-monitor-1)
+[English](#english) | [Русский](#russian)
+
+<a id="english"></a>
 
 PC Monitor is a personal project for viewing live system metrics in a web dashboard. It uses ASP.NET Core and SignalR to send hardware data from platform-specific providers to the browser.
 
@@ -60,6 +62,8 @@ dotnet test PCMonitor.slnx
 - SignalR
 - TypeScript and JavaScript
 - xUnit and Moq
+
+<a id="russian"></a>
 
 ## PC Monitor (русский)
 
